@@ -1,0 +1,5 @@
+node_modules/
+# AoC asks that puzzle inputs are not published
+input.txt
+.idea/workspace.xml
+puzzle.md
