@@ -3,12 +3,14 @@ import { readFileSync, existsSync } from 'node:fs';
 const args = process.argv.slice(2);
 const day = args.find((a) => /^\d+$/.test(a));
 if (!day) {
-  console.error('Usage: npm run day <day>   (or: npm run day -- <day> --example)');
+  console.error('Usage: npm run day <day>   (or: npm run day -- <day> --example[=2])');
   process.exit(1);
 }
 
 const dir = `day${day.padStart(2, '0')}`;
-const file = args.includes('--example') ? 'example.txt' : 'input.txt';
+// --example → example.txt, --example=2 → example2.txt
+const exampleArg = args.find((a) => a.startsWith('--example'));
+const file = exampleArg ? `example${exampleArg.split('=')[1] ?? ''}.txt` : 'input.txt';
 const inputPath = new URL(`../${dir}/${file}`, import.meta.url);
 
 if (!existsSync(inputPath)) {
